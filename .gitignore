@@ -1,0 +1,15 @@
+node_modules/
+*.class
+*.jar
+*.war
+*.ear
+build/
+out/
+.gradle/
+.idea/
+*.iml
+target/
+.env
+.claude
+docs
+
