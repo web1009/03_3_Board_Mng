@@ -1,0 +1,22 @@
+.wrap {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 1.25rem;
+}
+
+.btn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) { background: #f1f5f9; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.active { background: #0ea5e9; border-color: #0ea5e9; color: #fff; font-weight: 600; }

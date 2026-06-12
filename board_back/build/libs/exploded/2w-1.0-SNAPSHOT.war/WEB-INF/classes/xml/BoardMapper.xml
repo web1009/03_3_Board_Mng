@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+    <mapper namespace="com.study.mapper.BoardMapper">
+
+        <select id="selectBoardList" resultType="BoardDto" parameterType="SearchDto">
+            SELECT
+            p.id,
+            p.category_id,
+            c.name as categoryName,
+            p.title,
+            p.writer,
+            p.view_count as viewCount,
+            p.reg_date as createdAt
+            FROM t_post p
+            LEFT JOIN t_category c ON p.category_id = c.id
+            <where>
+                <if test="categoryId != null">
+                    AND p.category_id = #{categoryId}
+                </if>
+                <if test="keyword != null and keyword != ''">
+                    AND (p.title LIKE CONCAT('%', #{keyword}, '%') OR p.writer LIKE CONCAT('%', #{keyword}, '%'))
+                </if>
+            </where>
+            ORDER BY p.reg_date DESC
+            LIMIT #{skip}, #{amount}
+        </select>
+
+        <select id="selectBoardDetail" resultType="BoardDto">
+            SELECT
+            p.*,
+            c.name as categoryName
+            FROM t_post p
+            LEFT JOIN t_category c ON p.category_id = c.id
+            WHERE p.id = #{id}
+        </select>
+
+        <update id="updateViewCount">
+            UPDATE t_post SET view_count = view_count + 1 WHERE id = #{id}
+        </update>
+
+        <select id="selectAttachmentsByPostId" resultType="AttachmentDto">
+            SELECT
+            id, post_id as postId, original_name as originalName,
+            save_name as saveName, file_size as fileSize, reg_date as createdAt
+            FROM t_attachment
+            WHERE post_id = #{postId}
+        </select>
+
+        <select id="selectCommentsByPostId" resultType="CommentDto">
+            SELECT
+            id, post_id as postId, writer, content, reg_date as createdAt
+            FROM t_comment
+            WHERE post_id = #{postId}
+            ORDER BY reg_date ASC
+        </select>
+
+        <select id="getTotalCount" resultType="int" parameterType="SearchDto">
+            SELECT COUNT(*) FROM t_post
+            <where>
+                <if test="categoryId != null">
+                    AND category_id = #{categoryId}
+                </if>
+                <if test="keyword != null and keyword != ''">
+                    AND (title LIKE CONCAT('%', #{keyword}, '%') OR writer LIKE CONCAT('%', #{keyword}, '%'))
+                </if>
+            </where>
+        </select>
+
+        <insert id="insertBoard">
+            INSERT INTO t_post (category_id, writer, title, content, reg_date)
+            VALUES (#{categoryId}, #{writer}, #{title}, #{content}, NOW())
+        </insert>
+    </mapper>

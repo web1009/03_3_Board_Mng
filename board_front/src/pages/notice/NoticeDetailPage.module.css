@@ -1,0 +1,83 @@
+.wrap {
+  max-width: 860px;
+}
+
+.meta {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.category {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.pin {
+  font-size: 0.75rem;
+  color: #ca8a04;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+}
+
+.info {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 0.75rem;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin-bottom: 1.5rem;
+}
+
+.content {
+  font-size: 0.925rem;
+  line-height: 1.8;
+  color: #334155;
+  white-space: pre-wrap;
+  min-height: 200px;
+}
+
+.actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.backBtn {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  color: #475569;
+  font-size: 0.875rem;
+  background: #fff;
+}
+
+.backBtn:hover {
+  background: #f1f5f9;
+}
+
+.error {
+  color: #ef4444;
+  padding: 2rem 0;
+}
+
+.loading {
+  color: #94a3b8;
+  padding: 2rem 0;
+}

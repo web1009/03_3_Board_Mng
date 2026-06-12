@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.gallery.mapper.GalleryImageMapper">
+
+    <select id="findByGalleryId" parameterType="long" resultType="com.study.gallery.domain.GalleryImage">
+        SELECT id, gallery_id, original_name, stored_name, file_size, sort_order
+        FROM t_gallery_image
+        WHERE gallery_id = #{galleryId}
+        ORDER BY sort_order
+    </select>
+
+    <insert id="insert" parameterType="com.study.gallery.domain.GalleryImage">
+        INSERT INTO t_gallery_image (gallery_id, original_name, stored_name, file_size, sort_order, created_at)
+        VALUES (#{galleryId}, #{originalName}, #{storedName}, #{fileSize}, #{sortOrder}, NOW())
+    </insert>
+
+    <delete id="deleteByGalleryId" parameterType="long">
+        DELETE FROM t_gallery_image WHERE gallery_id = #{galleryId}
+    </delete>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM t_gallery_image WHERE id = #{id}
+    </delete>
+
+</mapper>

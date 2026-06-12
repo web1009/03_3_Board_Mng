@@ -1,0 +1,165 @@
+.wrap {
+  margin-top: 2.5rem;
+  border-top: 2px solid #e2e8f0;
+  padding-top: 1.5rem;
+}
+
+.heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.count {
+  font-size: 0.85rem;
+  background: #0ea5e9;
+  color: #fff;
+  border-radius: 9999px;
+  padding: 1px 8px;
+}
+
+.list {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.empty {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  padding: 1rem 0;
+}
+
+.item {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.itemHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.writer {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #334155;
+}
+
+.date {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  flex: 1;
+}
+
+.deleteBtn {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  padding: 1px 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.deleteBtn:hover {
+  color: #ef4444;
+  border-color: #fca5a5;
+}
+
+.content {
+  font-size: 0.875rem;
+  color: #475569;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.deleteForm {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  align-items: center;
+}
+
+.deleteForm input {
+  width: 130px;
+  font-size: 0.8rem;
+  padding: 3px 8px;
+}
+
+.deleteForm button {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+  background: #fff;
+  color: #475569;
+}
+
+.deleteForm button:first-of-type {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
+}
+
+.form {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.formTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.75rem;
+}
+
+.formTop {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.field textarea { resize: none; }
+
+.error {
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin: 0;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.submitBtn {
+  padding: 0.4rem 1.25rem;
+  background: #0ea5e9;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.submitBtn:hover:not(:disabled) { background: #0284c7; }
+.submitBtn:disabled { opacity: 0.6; cursor: not-allowed; }

@@ -1,0 +1,115 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.title { font-size: 1.5rem; font-weight: 700; color: #111; }
+
+.writeBtn {
+  padding: 0.5rem 1.5rem;
+  background: #00b0c8;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+.writeBtn:hover { background: #009ab5; }
+
+.searchBar { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+.searchBar input { flex: 1; max-width: 280px; }
+.searchBar button {
+  padding: 0.4rem 1rem;
+  background: #64748b;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+.searchBar button:hover { background: #475569; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.card {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.15s;
+  background: #fff;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.card:hover .thumb img { transform: scale(1.04); }
+
+.noImage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.cardBody { padding: 0.65rem 0.75rem; }
+
+.cardTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 0.3rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-bottom: 0.3rem;
+}
+
+.cardStats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.category {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 9999px;
+}
+
+.imgCount { color: #00b0c8; font-weight: 600; }
+
+.empty { text-align: center; color: #94a3b8; padding: 3rem 0; }

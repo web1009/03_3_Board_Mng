@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.qna.mapper.QnaMapper">
+
+    <sql id="selectColumns">
+        q.id, q.writer, q.title, q.content,
+        q.is_secret, q.is_answered, q.view_count,
+        q.created_at, q.updated_at
+    </sql>
+
+    <sql id="baseWhere">
+        <where>
+            q.is_deleted = 'N'
+            <if test="keyword != null and keyword != ''">
+                AND (q.title   LIKE CONCAT('%', #{keyword}, '%')
+                OR   q.content LIKE CONCAT('%', #{keyword}, '%')
+                OR   q.writer  LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND q.created_at &gt;= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND q.created_at &lt;= CONCAT(#{endDate}, ' 23:59:59')
+            </if>
+        </where>
+    </sql>
+
+    <select id="findAll" parameterType="com.study.qna.dto.QnaSearchRequest"
+            resultType="com.study.qna.domain.Qna">
+        SELECT <include refid="selectColumns"/>
+        FROM t_qna q
+        <include refid="baseWhere"/>
+        ORDER BY q.created_at DESC
+        LIMIT #{skip}, #{amount}
+    </select>
+
+    <select id="findById" parameterType="long" resultType="com.study.qna.domain.Qna">
+        SELECT <include refid="selectColumns"/>
+        FROM t_qna q
+        WHERE q.id = #{id} AND q.is_deleted = 'N'
+    </select>
+
+    <select id="count" parameterType="com.study.qna.dto.QnaSearchRequest" resultType="int">
+        SELECT COUNT(*) FROM t_qna q
+        <include refid="baseWhere"/>
+    </select>
+
+    <select id="findPasswordById" parameterType="long" resultType="String">
+        SELECT password FROM t_qna WHERE id = #{id} AND is_deleted = 'N'
+    </select>
+
+    <insert id="insert" parameterType="com.study.qna.domain.Qna"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_qna (writer, password, title, content, is_secret, is_deleted, created_at)
+        VALUES (#{writer}, #{password}, #{title}, #{content}, #{isSecret}, 'N', NOW())
+    </insert>
+
+    <update id="update" parameterType="com.study.qna.domain.Qna">
+        UPDATE t_qna
+        SET title      = #{title},
+            content    = #{content},
+            is_secret  = #{isSecret},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="delete" parameterType="long">
+        UPDATE t_qna SET is_deleted = 'Y' WHERE id = #{id}
+    </update>
+
+    <update id="incrementViewCount" parameterType="long">
+        UPDATE t_qna SET view_count = view_count + 1 WHERE id = #{id}
+    </update>
+
+    <update id="markAnswered" parameterType="long">
+        UPDATE t_qna SET is_answered = 'Y' WHERE id = #{id}
+    </update>
+
+</mapper>

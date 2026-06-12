@@ -1,0 +1,110 @@
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 사이드바 */
+.sidebar {
+  width: 220px;
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  padding: 1.25rem 1.5rem;
+  color: #4f46e5;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-bottom: 1px solid #e5e7eb;
+  letter-spacing: -0.3px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 1.5rem;
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 0.875rem;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.nav a:hover {
+  background: #eef2ff;
+  color: #4f46e5;
+  border-left-color: #4f46e5;
+}
+
+.nav a.active {
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 600;
+  border-left-color: #4f46e5;
+}
+
+/* 본문 */
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fb;
+  min-width: 0;
+}
+
+.header {
+  height: 56px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+}
+
+.title {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.adminName {
+  font-size: 0.875rem;
+  color: #374151;
+  font-weight: 500;
+}
+
+.logoutBtn {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  color: #6b7280;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.logoutBtn:hover {
+  background: #fff1f2;
+  color: #ef4444;
+  border-color: #fca5a5;
+}
+
+.main {
+  flex: 1;
+  padding: 1.5rem;
+}

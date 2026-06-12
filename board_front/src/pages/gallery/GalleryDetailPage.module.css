@@ -1,0 +1,195 @@
+.wrap { max-width: 900px; }
+
+.meta { margin-bottom: 0.5rem; }
+
+.category {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+}
+
+.info {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+.viewer {
+  background: #0f172a;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.mainImgWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+}
+
+.mainImg {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  font-size: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  line-height: 1;
+}
+
+.navBtn:hover:not(:disabled) { background: rgba(0,0,0,0.7); }
+.navBtn:disabled { opacity: 0.25; cursor: not-allowed; }
+.prev { left: 12px; }
+.next { right: 12px; }
+
+.counter {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.75);
+  background: rgba(0,0,0,0.4);
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.thumbStrip {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  overflow-x: auto;
+  background: #1e293b;
+}
+
+.thumbBtn {
+  flex-shrink: 0;
+  width: 64px;
+  height: 48px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.65;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.thumbBtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbBtn:hover { opacity: 0.9; }
+.activeThumb { border-color: #38bdf8; opacity: 1; }
+
+.divider { border: none; border-top: 1px solid #e2e8f0; margin-bottom: 1.25rem; }
+
+.content {
+  font-size: 0.925rem;
+  line-height: 1.8;
+  color: #334155;
+  white-space: pre-wrap;
+  min-height: 80px;
+  margin-bottom: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rightActions { display: flex; gap: 0.4rem; }
+
+.backBtn {
+  padding: 0.4rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: #475569;
+  background: #fff;
+}
+.backBtn:hover { background: #f1f5f9; }
+
+.editBtn {
+  padding: 0.4rem 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: #475569;
+  background: #fff;
+}
+.editBtn:hover { background: #f1f5f9; }
+
+.deleteToggle {
+  padding: 0.4rem 1rem;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: #ef4444;
+  background: #fff;
+}
+.deleteToggle:hover { background: #fef2f2; }
+
+.deleteBox {
+  margin-top: 0.75rem;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #7f1d1d;
+}
+.deleteBox p { margin-bottom: 0.5rem; }
+.deleteRow { display: flex; gap: 0.4rem; align-items: center; }
+.deleteRow input { width: 160px; font-size: 0.875rem; }
+
+.confirmDelete {
+  padding: 0.35rem 0.9rem;
+  background: #ef4444;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+.deleteRow button:not(.confirmDelete) {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  background: #fff;
+  color: #475569;
+}
+
+.error { color: #ef4444; padding: 2rem 0; }
+.loading { color: #94a3b8; padding: 2rem 0; }

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.freeboard.mapper.FreeBoardMapper">
+
+    <sql id="selectColumns">
+        f.id, f.category_id, c.name AS categoryName,
+        f.writer, f.title, f.content,
+        f.view_count,
+        (SELECT COUNT(*) FROM t_comment cm
+         WHERE cm.board_type = 'FREE' AND cm.board_id = f.id AND cm.is_deleted = 'N') AS commentCount,
+        f.created_at, f.updated_at
+    </sql>
+
+    <sql id="baseWhere">
+        <where>
+            f.is_deleted = 'N'
+            <if test="categoryId != null">
+                AND f.category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (f.title  LIKE CONCAT('%', #{keyword}, '%')
+                OR   f.content LIKE CONCAT('%', #{keyword}, '%')
+                OR   f.writer  LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND f.created_at &gt;= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND f.created_at &lt;= CONCAT(#{endDate}, ' 23:59:59')
+            </if>
+        </where>
+    </sql>
+
+    <select id="findAll" parameterType="com.study.freeboard.dto.FreeBoardSearchRequest"
+            resultType="com.study.freeboard.domain.FreeBoard">
+        SELECT <include refid="selectColumns"/>
+        FROM t_free f
+        LEFT JOIN t_category c ON f.category_id = c.id
+        <include refid="baseWhere"/>
+        ORDER BY f.created_at DESC
+        LIMIT #{skip}, #{amount}
+    </select>
+
+    <select id="findById" parameterType="long" resultType="com.study.freeboard.domain.FreeBoard">
+        SELECT <include refid="selectColumns"/>
+        FROM t_free f
+        LEFT JOIN t_category c ON f.category_id = c.id
+        WHERE f.id = #{id} AND f.is_deleted = 'N'
+    </select>
+
+    <select id="count" parameterType="com.study.freeboard.dto.FreeBoardSearchRequest" resultType="int">
+        SELECT COUNT(*) FROM t_free f
+        <include refid="baseWhere"/>
+    </select>
+
+    <select id="findPasswordById" parameterType="long" resultType="String">
+        SELECT password FROM t_free WHERE id = #{id} AND is_deleted = 'N'
+    </select>
+
+    <insert id="insert" parameterType="com.study.freeboard.domain.FreeBoard"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_free (category_id, writer, password, title, content, is_deleted, created_at)
+        VALUES (#{categoryId}, #{writer}, #{password}, #{title}, #{content}, 'N', NOW())
+    </insert>
+
+    <update id="update" parameterType="com.study.freeboard.domain.FreeBoard">
+        UPDATE t_free
+        SET category_id = #{categoryId},
+            title       = #{title},
+            content     = #{content},
+            updated_at  = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="delete" parameterType="long">
+        UPDATE t_free SET is_deleted = 'Y' WHERE id = #{id}
+    </update>
+
+    <update id="incrementViewCount" parameterType="long">
+        UPDATE t_free SET view_count = view_count + 1 WHERE id = #{id}
+    </update>
+
+</mapper>

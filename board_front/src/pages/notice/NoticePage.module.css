@@ -1,0 +1,89 @@
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: #111;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  border-top: 2px solid #333;
+  table-layout: fixed;
+}
+
+.titleCell { overflow: hidden; }
+
+.titleInner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.titleText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.table th, .table td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.table th {
+  background: #fff;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.row { cursor: pointer; }
+.row:hover { background: #fafafa; }
+
+.pinRow {
+  cursor: pointer;
+  background: #fffbeb;
+}
+.pinRow:hover { background: #fef3c7; }
+
+.pinBadge {
+  font-size: 0.75rem;
+  color: #d97706;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.category {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.searchBar {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.searchBar input { flex: 1; max-width: 320px; }
+.searchBar button {
+  padding: 0.4rem 1rem;
+  background: #64748b;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+.searchBar button:hover { background: #475569; }
+
+.empty { text-align: center; color: #94a3b8; padding: 2rem 0; }

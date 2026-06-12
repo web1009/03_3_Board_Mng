@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.gallery.mapper.GalleryMapper">
+
+    <sql id="selectColumns">
+        g.id, g.category_id, c.name AS categoryName,
+        g.writer, g.title, g.content,
+        g.view_count, g.created_at, g.updated_at
+    </sql>
+
+    <sql id="baseWhere">
+        <where>
+            g.is_deleted = 'N'
+            <if test="categoryId != null">
+                AND g.category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (g.title   LIKE CONCAT('%', #{keyword}, '%')
+                OR   g.content LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND g.created_at &gt;= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND g.created_at &lt;= CONCAT(#{endDate}, ' 23:59:59')
+            </if>
+        </where>
+    </sql>
+
+    <select id="findAll" parameterType="com.study.gallery.dto.GallerySearchRequest"
+            resultType="com.study.gallery.domain.Gallery">
+        SELECT <include refid="selectColumns"/>
+        FROM t_gallery g
+        LEFT JOIN t_category c ON g.category_id = c.id
+        <include refid="baseWhere"/>
+        ORDER BY g.created_at DESC
+        LIMIT #{skip}, #{amount}
+    </select>
+
+    <select id="findById" parameterType="long" resultType="com.study.gallery.domain.Gallery">
+        SELECT <include refid="selectColumns"/>
+        FROM t_gallery g
+        LEFT JOIN t_category c ON g.category_id = c.id
+        WHERE g.id = #{id} AND g.is_deleted = 'N'
+    </select>
+
+    <select id="count" parameterType="com.study.gallery.dto.GallerySearchRequest" resultType="int">
+        SELECT COUNT(*) FROM t_gallery g
+        <include refid="baseWhere"/>
+    </select>
+
+    <select id="findPasswordById" parameterType="long" resultType="String">
+        SELECT password FROM t_gallery WHERE id = #{id} AND is_deleted = 'N'
+    </select>
+
+    <insert id="insert" parameterType="com.study.gallery.domain.Gallery"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_gallery (category_id, writer, password, title, content, is_deleted, created_at)
+        VALUES (#{categoryId}, #{writer}, #{password}, #{title}, #{content}, 'N', NOW())
+    </insert>
+
+    <update id="update" parameterType="com.study.gallery.domain.Gallery">
+        UPDATE t_gallery
+        SET category_id = #{categoryId},
+            title       = #{title},
+            content     = #{content},
+            updated_at  = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="delete" parameterType="long">
+        UPDATE t_gallery SET is_deleted = 'Y' WHERE id = #{id}
+    </update>
+
+    <update id="incrementViewCount" parameterType="long">
+        UPDATE t_gallery SET view_count = view_count + 1 WHERE id = #{id}
+    </update>
+
+</mapper>

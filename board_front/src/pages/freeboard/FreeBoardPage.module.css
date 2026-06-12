@@ -1,0 +1,102 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.writeBtn {
+  padding: 0.5rem 1.5rem;
+  background: #00b0c8;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+.writeBtn:hover { background: #009ab5; }
+
+.searchBar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.searchBar input { flex: 1; max-width: 320px; }
+.searchBar button {
+  padding: 0.4rem 1rem;
+  background: #64748b;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+.searchBar button:hover { background: #475569; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  border-top: 2px solid #333;
+  table-layout: fixed;
+}
+
+.titleCell { overflow: hidden; }
+
+.titleInner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.titleText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.table th, .table td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+.table th {
+  background: #fff;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.row { cursor: pointer; }
+.row:hover { background: #fafafa; }
+
+.category {
+  display: inline-block;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  margin-right: 6px;
+}
+
+.fileIcon { margin-left: 4px; font-size: 0.8rem; }
+
+.commentCount {
+  display: inline-block;
+  background: #00b0c8;
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.empty { text-align: center; color: #94a3b8; padding: 2rem 0; }

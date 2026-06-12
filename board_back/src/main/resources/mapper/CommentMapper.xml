@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.comment.mapper.CommentMapper">
+
+    <select id="findByBoard" resultType="com.study.comment.domain.Comment">
+        SELECT id, board_type, board_id, writer, content, created_at
+        FROM t_comment
+        WHERE board_type = #{boardType}
+          AND board_id   = #{boardId}
+          AND is_deleted = 'N'
+        ORDER BY created_at ASC
+    </select>
+
+    <select id="findById" parameterType="long" resultType="com.study.comment.domain.Comment">
+        SELECT id, board_type, board_id, writer, content, created_at
+        FROM t_comment
+        WHERE id = #{id} AND is_deleted = 'N'
+    </select>
+
+    <select id="findPasswordById" parameterType="long" resultType="String">
+        SELECT password FROM t_comment WHERE id = #{id} AND is_deleted = 'N'
+    </select>
+
+    <insert id="insert" parameterType="com.study.comment.domain.Comment">
+        INSERT INTO t_comment (board_type, board_id, writer, password, content, created_at)
+        VALUES (#{boardType}, #{boardId}, #{writer}, #{password}, #{content}, NOW())
+    </insert>
+
+    <update id="delete" parameterType="long">
+        UPDATE t_comment SET is_deleted = 'Y' WHERE id = #{id}
+    </update>
+
+</mapper>

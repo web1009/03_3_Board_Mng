@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.study.auth.user.mapper.UserMapper">
+
+    <resultMap id="userResultMap" type="com.study.auth.user.domain.User">
+        <id property="id" column="id"/>
+        <result property="username"  column="username"/>
+        <result property="password"  column="password"/>
+        <result property="nickname"  column="nickname"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <select id="findByUsername" parameterType="string" resultMap="userResultMap">
+        SELECT id, username, password, nickname, created_at
+        FROM t_user
+        WHERE username = #{username}
+    </select>
+
+    <select id="findById" parameterType="long" resultMap="userResultMap">
+        SELECT id, username, password, nickname, created_at
+        FROM t_user
+        WHERE id = #{id}
+    </select>
+
+    <select id="existsByUsername" parameterType="string" resultType="boolean">
+        SELECT COUNT(*) > 0 FROM t_user WHERE username = #{username}
+    </select>
+
+    <select id="existsByNickname" parameterType="string" resultType="boolean">
+        SELECT COUNT(*) > 0 FROM t_user WHERE nickname = #{nickname}
+    </select>
+
+    <insert id="insert" parameterType="com.study.auth.user.domain.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_user (username, password, nickname)
+        VALUES (#{username}, #{password}, #{nickname})
+    </insert>
+
+</mapper>

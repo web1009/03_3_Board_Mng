@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.board.mapper.BoardMapper">
+
+    <select id="findAll" parameterType="com.study.board.dto.BoardSearchRequest"
+            resultType="com.study.board.domain.Board">
+        SELECT
+            p.id,
+            p.category_id,
+            c.name       AS categoryName,
+            p.title,
+            p.writer,
+            p.view_count AS viewCount,
+            p.reg_date   AS createdAt,
+            p.update_at  AS updateAt
+        FROM t_post p
+        LEFT JOIN t_category c ON p.category_id = c.id
+        <where>
+            (p.is_deleted IS NULL OR p.is_deleted != 'Y')
+            <if test="categoryId != null">
+                AND p.category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (p.title  LIKE CONCAT('%', #{keyword}, '%')
+                OR   p.writer LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND p.reg_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND p.reg_date &lt;= CONCAT(#{endDate}, ' 23:59:59')
+            </if>
+        </where>
+        ORDER BY p.reg_date DESC
+        LIMIT #{skip}, #{amount}
+    </select>
+
+    <select id="findById" parameterType="long"
+            resultType="com.study.board.domain.Board">
+        SELECT
+            p.id,
+            p.category_id,
+            c.name       AS categoryName,
+            p.writer,
+            p.title,
+            p.content,
+            p.view_count AS viewCount,
+            p.reg_date   AS createdAt,
+            p.update_at  AS updateAt
+        FROM t_post p
+        LEFT JOIN t_category c ON p.category_id = c.id
+        WHERE p.id = #{id}
+          AND (p.is_deleted IS NULL OR p.is_deleted != 'Y')
+    </select>
+
+    <select id="count" parameterType="com.study.board.dto.BoardSearchRequest"
+            resultType="int">
+        SELECT COUNT(*) FROM t_post
+        <where>
+            (is_deleted IS NULL OR is_deleted != 'Y')
+            <if test="categoryId != null">
+                AND category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (title  LIKE CONCAT('%', #{keyword}, '%')
+                OR   writer LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND reg_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND reg_date &lt;= CONCAT(#{endDate}, ' 23:59:59')
+            </if>
+        </where>
+    </select>
+
+    <select id="findPasswordById" parameterType="long" resultType="String">
+        SELECT password FROM t_post WHERE id = #{id}
+    </select>
+
+    <update id="incrementViewCount" parameterType="long">
+        UPDATE t_post SET view_count = view_count + 1 WHERE id = #{id}
+    </update>
+
+    <insert id="insert" parameterType="com.study.board.domain.Board">
+        INSERT INTO t_post (category_id, writer, password, title, content, reg_date)
+        VALUES (#{categoryId}, #{writer}, #{password}, #{title}, #{content}, NOW())
+    </insert>
+
+    <update id="update" parameterType="com.study.board.domain.Board">
+        UPDATE t_post
+        SET title       = #{title},
+            content     = #{content},
+            category_id = #{categoryId},
+            update_at   = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="delete" parameterType="long">
+        UPDATE t_post SET is_deleted = 'Y' WHERE id = #{id}
+    </update>
+
+</mapper>

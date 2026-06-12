@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.notice.mapper.NoticeMapper">
+
+    <sql id="selectColumns">
+        n.id, n.category_id, c.name AS categoryName,
+        n.title, n.content, n.writer, n.is_pinned,
+        n.view_count, n.created_at, n.updated_at
+    </sql>
+
+    <sql id="baseWhere">
+        <where>
+            n.is_deleted = 'N'
+            <if test="categoryId != null">
+                AND n.category_id = #{categoryId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (n.title LIKE CONCAT('%', #{keyword}, '%')
+                OR   n.content LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND n.created_at &gt;= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND n.created_at &lt;= CONCAT(#{endDate}, ' 23:59:59')
+            </if>
+        </where>
+    </sql>
+
+    <select id="findAll" parameterType="com.study.notice.dto.NoticeSearchRequest"
+            resultType="com.study.notice.domain.Notice">
+        SELECT <include refid="selectColumns"/>
+        FROM t_notice n
+        LEFT JOIN t_category c ON n.category_id = c.id
+        <include refid="baseWhere"/>
+        ORDER BY n.is_pinned DESC, n.created_at DESC
+        LIMIT #{skip}, #{amount}
+    </select>
+
+    <select id="findPinned" resultType="com.study.notice.domain.Notice">
+        SELECT <include refid="selectColumns"/>
+        FROM t_notice n
+        LEFT JOIN t_category c ON n.category_id = c.id
+        WHERE n.is_deleted = 'N' AND n.is_pinned = 'Y'
+        ORDER BY n.created_at DESC
+        LIMIT 5
+    </select>
+
+    <select id="findById" parameterType="long" resultType="com.study.notice.domain.Notice">
+        SELECT <include refid="selectColumns"/>
+        FROM t_notice n
+        LEFT JOIN t_category c ON n.category_id = c.id
+        WHERE n.id = #{id} AND n.is_deleted = 'N'
+    </select>
+
+    <select id="count" parameterType="com.study.notice.dto.NoticeSearchRequest" resultType="int">
+        SELECT COUNT(*) FROM t_notice n
+        <include refid="baseWhere"/>
+    </select>
+
+    <insert id="insert" parameterType="com.study.notice.domain.Notice">
+        INSERT INTO t_notice (category_id, title, content, writer, is_pinned, is_deleted, created_at)
+        VALUES (#{categoryId}, #{title}, #{content}, #{writer}, #{isPinned}, 'N', NOW())
+    </insert>
+
+    <update id="update" parameterType="com.study.notice.domain.Notice">
+        UPDATE t_notice
+        SET category_id = #{categoryId},
+            title       = #{title},
+            content     = #{content},
+            is_pinned   = #{isPinned},
+            updated_at  = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="delete" parameterType="long">
+        UPDATE t_notice SET is_deleted = 'Y' WHERE id = #{id}
+    </update>
+
+    <update id="incrementViewCount" parameterType="long">
+        UPDATE t_notice SET view_count = view_count + 1 WHERE id = #{id}
+    </update>
+
+</mapper>

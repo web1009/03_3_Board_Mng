@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.freeboard.mapper.FreeFileMapper">
+
+    <select id="findByFreeId" parameterType="long" resultType="com.study.freeboard.domain.FreeFile">
+        SELECT id, free_id, original_name, stored_name, file_size
+        FROM t_free_file
+        WHERE free_id = #{freeId}
+        ORDER BY id
+    </select>
+
+    <select id="findById" parameterType="long" resultType="com.study.freeboard.domain.FreeFile">
+        SELECT id, free_id, original_name, stored_name, file_size
+        FROM t_free_file
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.study.freeboard.domain.FreeFile">
+        INSERT INTO t_free_file (free_id, original_name, stored_name, file_size, created_at)
+        VALUES (#{freeId}, #{originalName}, #{storedName}, #{fileSize}, NOW())
+    </insert>
+
+    <delete id="deleteByFreeId" parameterType="long">
+        DELETE FROM t_free_file WHERE free_id = #{freeId}
+    </delete>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM t_free_file WHERE id = #{id}
+    </delete>
+
+</mapper>

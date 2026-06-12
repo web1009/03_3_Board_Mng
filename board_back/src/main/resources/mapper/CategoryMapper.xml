@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.study.category.mapper.CategoryMapper">
+
+    <select id="findAll" resultType="com.study.category.domain.Category">
+        SELECT id, board_type, name FROM t_category ORDER BY id
+    </select>
+
+    <select id="findByBoardType" parameterType="String" resultType="com.study.category.domain.Category">
+        SELECT id, board_type, name FROM t_category
+        WHERE board_type = #{boardType}
+        ORDER BY id
+    </select>
+
+</mapper>
